@@ -6,7 +6,7 @@ import io
 import re
 
 # === Colonnes à garder (par nom) ===
-COLUMNS_TO_KEEP = ["order-id", "url-label", "sku", "recipient-name", "ship-address-1", "ship-address-2", "ship-address-3", "ship-postal-code", "ship-city", "ship-country", "buyer-phone-number", "quantity-purchased", "product-name"]
+COLUMNS_TO_KEEP = ["order-id", "url-label", "sku", "payments-date", "recipient-name", "ship-address-1", "ship-address-2", "ship-address-3", "ship-postal-code", "ship-city", "ship-country", "buyer-phone-number", "quantity-purchased", "product-name"]
 
 async def setup(tree: app_commands.CommandTree, guild: discord.Object):
 
@@ -84,8 +84,8 @@ async def setup(tree: app_commands.CommandTree, guild: discord.Object):
             data_rows.append(new_row)
 
         # === Tri par colonne "sku" (si elle existe) ===
-        if "sku" in COLUMNS_TO_KEEP:
-            sku_index = COLUMNS_TO_KEEP.index("sku")
+        if "payments-date" in COLUMNS_TO_KEEP:
+            sku_index = COLUMNS_TO_KEEP.index("payments-date")
             data_rows.sort(key=lambda x: x[sku_index] if sku_index < len(x) else "")
 
         # === Création du CSV final ===
